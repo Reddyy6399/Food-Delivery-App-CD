@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraveCart | Food Delivery Application</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101113;
+            color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 7%;
+            border-bottom: 1px solid #303136;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ff7849;
+        }
+
+        .location {
+            color: #b5b5b5;
+            font-size: 14px;
+        }
+
+        .hero {
+            padding: 45px;
+            margin: 32px 7%;
+            background: linear-gradient(120deg, #542419, #251918);
+            border: 1px solid #703825;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 55px);
+            letter-spacing: -2px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #ff946b;
+        }
+
+        .hero p {
+            color: #e8c8ba;
+            line-height: 1.6;
+        }
+
+        .hero-icon {
+            font-size: 110px;
+            transform: rotate(-12deg);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 26px;
+            margin: 0 7% 50px;
+        }
+
+        h2 {
+            margin-bottom: 22px;
+            font-size: 24px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .food {
+            background: #1b1c20;
+            border: 1px solid #303136;
+            border-radius: 18px;
+            padding: 16px;
+            transition: 0.3s;
+        }
+
+        .food:hover {
+            transform: translateY(-5px);
+            border-color: #ff7849;
+        }
+
+        .food-image {
+            height: 145px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 78px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .pizza {
+            background: #39291f;
+        }
+
+        .burger {
+            background: #302c1b;
+        }
+
+        .biriyani {
+            background: #283024;
+        }
+
+        .food h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #a2a2aa;
+            font-size: 13px;
+            line-height: 1.5;
+            min-height: 44px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .add-btn, .order-btn {
+            background: #ff7849;
+            color: #17100c;
+            padding: 13px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .add-btn:hover, .order-btn:hover {
+            background: #ff956d;
+        }
+
+        .cart {
+            background: #1b1c20;
+            border: 1px solid #303136;
+            padding: 24px;
+            border-radius: 18px;
+            height: fit-content;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px 0;
+            color: #93939c;
+            font-size: 14px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #343438;
+        }
+
+        .cart-item small {
+            display: block;
+            color: #a2a2aa;
+            margin-top: 6px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity button {
+            background: #36373c;
+            color: white;
+            width: 27px;
+            height: 27px;
+            border-radius: 7px;
+            font-size: 17px;
+        }
+
+        .quantity button:hover {
+            background: #ff7849;
+            color: #101113;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #total {
+            color: #ff946b;
+        }
+
+        .order-btn:disabled {
+            background: #393a40;
+            color: #85858d;
+            cursor: not-allowed;
+        }
+
+        #message {
+            color: #85dc9a;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #888891;
+            border-top: 1px solid #303136;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 28px;
+            }
+
+            .hero-icon {
+                font-size: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-icon {
+                display: none;
+            }
+
+            .menu {
+                grid-template-columns: 1fr;
+            }
+
+            .location {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Crave<span>Cart.</span></div>
+        <div class="location">📍 Hyderabad, India</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h1>Good food.<br><span>Great mood.</span></h1>
+            <p>Choose your favourites from today's menu.</p>
+        </div>
+        <div class="hero-icon">🍕</div>
+    </section>
+
+    <main>
+        <section>
+            <h2>Explore the Menu</h2>
+
+            <div class="menu">
+
+                <div class="food">
+                    <div class="food-image pizza">🍕</div>
+                    <h3>Pizza</h3>
+                    <p class="description">
+                        Loaded with cheese and fresh toppings.
+                    </p>
+                    <div class="price">₹250</div>
+                    <button class="add-btn"
+                        onclick="addToCart('Pizza', 250)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+                <div class="food">
+                    <div class="food-image burger">🍔</div>
+                    <h3>Burger</h3>
+                    <p class="description">
+                        Crispy patty with fresh lettuce and cheese.
+                    </p>
+                    <div class="price">₹120</div>
+                    <button class="add-btn"
+                        onclick="addToCart('Burger', 120)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+                <div class="food">
+                    <div class="food-image biriyani">🍛</div>
+                    <h3>Biriyani</h3>
+                    <p class="description">
+                        Aromatic basmati rice with traditional spices.
+                    </p>
+                    <div class="price">₹180</div>
+                    <button class="add-btn"
+                        onclick="addToCart('Biriyani', 180)">
+                        + Add to Cart
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <aside class="cart">
+            <h2>Your Cart 🛒</h2>
+
+            <div id="cartItems">
+                <p class="empty">Your cart is empty.</p>
+            </div>
+
+            <div class="total">
+                <span>Total</span>
+                <span id="total">₹0</span>
+            </div>
+
+            <button class="order-btn" id="orderBtn"
+                onclick="placeOrder()" disabled>
+                Place Order
+            </button>
+
+            <p id="message" role="status"></p>
+        </aside>
+    </main>
+
+    <footer>
+        CraveCart — Food Delivery Application
+    </footer>
+
+    <script>
+        const cart = {};
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].quantity++;
+            } else {
+                cart[name] = {
+                    price: price,
+                    quantity: 1
+                };
+            }
+
+            document.getElementById("message").textContent = "";
+            updateCart();
+        }
+
+        function changeQuantity(name, change) {
+            cart[name].quantity += change;
+
+            if (cart[name].quantity <= 0) {
+                delete cart[name];
+            }
+
+            updateCart();
+        }
+
+        function updateCart() {
+            let total = 0;
+            let content = "";
+
+            for (const name in cart) {
+                const item = cart[name];
+                const amount = item.price * item.quantity;
+
+                total += amount;
+
+                content += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${name}</strong>
+                            <small>₹${amount}</small>
+                        </div>
+
+                        <div class="quantity">
+                            <button onclick="changeQuantity('${name}', -1)">
+                                −
+                            </button>
+
+                            <span>${item.quantity}</span>
+
+                            <button onclick="changeQuantity('${name}', 1)">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById("cartItems").innerHTML =
+                content || '<p class="empty">Your cart is empty.</p>';
+
+            document.getElementById("total").textContent = "₹" + total;
+
+            document.getElementById("orderBtn").disabled = total === 0;
+        }
+
+        function placeOrder() {
+            if (Object.keys(cart).length === 0) {
+                return;
+            }
+
+            const total = document.getElementById("total").textContent;
+
+            const details = Object.entries(cart)
+                .map(([name, item]) => `${item.quantity} × ${name}`)
+                .join(", ");
+
+            document.getElementById("message").textContent =
+                "✓ Order placed successfully! " + details +
+                ". Total: " + total;
+
+            for (const name in cart) {
+                delete cart[name];
+            }
+
+            updateCart();
+        }
+    </script>
+
+</body>
+</html>
